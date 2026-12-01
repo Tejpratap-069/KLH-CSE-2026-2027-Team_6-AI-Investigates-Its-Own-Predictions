@@ -1,0 +1,41 @@
+Week 7 - Next-Token Probabilities (GPT-2) - VERIFIED REAL RUN
+================================================================
+Verified by Muse with a REAL GPT-2 run (torch 2.15.0+cpu,
+transformers 5.23.0 - the same versions installed on your laptop in
+the Week 5 Hugging Face prep). GPT-2 next-token probabilities are
+deterministic, so your run should match these values.
+
+--- python test_week7.py (offline logic test) ---------------------------
+Ran 4 tests - OK (top-k order, best-token selection, probability
+validity, guide prompts)
+
+--- python main.py (real run) --------------------------------------------
+Loading GPT-2 model...
+Model loaded successfully!
+
+PROMPT: The cat is            Input Token IDs: [464, 3797, 318]
+  1. ' a'     0.064336      2. ' still' 0.033348     3. ' not' 0.029782
+  4. ' now'   0.023039      5. ' in'    0.020841
+
+PROMPT: Artificial intelligence is   Input Token IDs: [8001, 9542, 4430, 318]
+  1. ' a'     0.120447      2. ' the'   0.052540     3. ' not' 0.043237
+  4. ' an'    0.030922      5. ' now'   0.020619
+
+PROMPT: India is a            Input Token IDs: [21569, 318, 257]
+  1. ' country' 0.078008    2. ' very'  0.030765     3. ' nation' 0.030166
+  4. ' major'   0.024701    5. ' world' 0.019369
+
+PROMPT: Machine learning helps   Input Token IDs: [37573, 4673, 5419]
+  1. ' us'    0.298617      2. ' you'   0.126126     3. ' to' 0.085233
+  4. ' people' 0.027375     5. ' the'   0.017392
+
+Results saved to week7_probability_results.csv
+CSV verified: header + 20 rows (4 prompts x top-5), probabilities in
+descending order for every prompt. A copy of this verified CSV is
+included in the zip - your run will overwrite it with your own.
+
+Observation for your record: even the best next token is often not
+very confident ('The cat is' -> top token only 6.4%), while a strongly
+constrained prompt is much sharper ('Machine learning helps' -> ' us'
+at 29.9%). That spread IS the probability distribution from Week 6's
+golden set (Q017-Q022) made visible.
