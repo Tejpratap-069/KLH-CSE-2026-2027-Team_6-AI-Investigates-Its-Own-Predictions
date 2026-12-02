@@ -1,1 +1,1 @@
-# KLH-CSE-2026-2027-3-AI-Investigates-Its-Own-Predictions
+# KLH-CSE-2026-2027-6-AI-Investigates-Its-Own-Predictions
